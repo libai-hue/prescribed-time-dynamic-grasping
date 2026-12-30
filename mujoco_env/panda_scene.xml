@@ -1,0 +1,1283 @@
+<mujoco model="panda">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+
+  <option integrator="implicitfast" timestep=".001" cone="elliptic" impratio="20" noslip_iterations="3"/>
+<visual><global offwidth="800" offheight="600"/><headlight diffuse=".6 .6 .6" ambient=".3 .3 .3" specular="0 0 0"/><rgba haze=".15 .25 .35 1"/></visual>
+
+  <default>
+    <default class="panda">
+      <material specular="0.5" shininess="0.25"/>
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973"/>
+      <general dyntype="none" biastype="affine" ctrlrange="-2.8973 2.8973" forcerange="-87 87"/>
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04"/>
+      </default>
+
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" solref=".004 1"/>
+        <default class="fingertip_pad_collision_1">
+          <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445"/>
+        </default>
+        <default class="fingertip_pad_collision_2">
+          <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05"/>
+        </default>
+        <default class="fingertip_pad_collision_3">
+          <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05"/>
+        </default>
+        <default class="fingertip_pad_collision_4">
+          <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395"/>
+        </default>
+        <default class="fingertip_pad_collision_5">
+          <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" name="groundplane_research" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane_research" texture="groundplane_research" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+
+    <material class="panda" name="white" rgba="1 1 1 1"/>
+    <material class="panda" name="off_white" rgba="0.901961 0.921569 0.929412 1"/>
+    <material class="panda" name="black" rgba="0.25 0.25 0.25 1"/>
+    <material class="panda" name="green" rgba="0 1 0 1"/>
+    <material class="panda" name="light_blue" rgba="0.039216 0.541176 0.780392 1"/>
+
+    <!-- Collision meshes -->
+    <mesh name="link0_c" file="link0.stl"/>
+    <mesh name="link1_c" file="link1.stl"/>
+    <mesh name="link2_c" file="link2.stl"/>
+    <mesh name="link3_c" file="link3.stl"/>
+    <mesh name="link4_c" file="link4.stl"/>
+    <mesh name="link5_c0" file="link5_collision_0.obj"/>
+    <mesh name="link5_c1" file="link5_collision_1.obj"/>
+    <mesh name="link5_c2" file="link5_collision_2.obj"/>
+    <mesh name="link6_c" file="link6.stl"/>
+    <mesh name="link7_c" file="link7.stl"/>
+    <mesh name="hand_c" file="hand.stl"/>
+
+    <!-- Visual meshes -->
+    <mesh file="link0_0.obj"/>
+    <mesh file="link0_1.obj"/>
+    <mesh file="link0_2.obj"/>
+    <mesh file="link0_3.obj"/>
+    <mesh file="link0_4.obj"/>
+    <mesh file="link0_5.obj"/>
+    <mesh file="link0_7.obj"/>
+    <mesh file="link0_8.obj"/>
+    <mesh file="link0_9.obj"/>
+    <mesh file="link0_10.obj"/>
+    <mesh file="link0_11.obj"/>
+    <mesh file="link1.obj"/>
+    <mesh file="link2.obj"/>
+    <mesh file="link3_0.obj"/>
+    <mesh file="link3_1.obj"/>
+    <mesh file="link3_2.obj"/>
+    <mesh file="link3_3.obj"/>
+    <mesh file="link4_0.obj"/>
+    <mesh file="link4_1.obj"/>
+    <mesh file="link4_2.obj"/>
+    <mesh file="link4_3.obj"/>
+    <mesh file="link5_0.obj"/>
+    <mesh file="link5_1.obj"/>
+    <mesh file="link5_2.obj"/>
+    <mesh file="link6_0.obj"/>
+    <mesh file="link6_1.obj"/>
+    <mesh file="link6_2.obj"/>
+    <mesh file="link6_3.obj"/>
+    <mesh file="link6_4.obj"/>
+    <mesh file="link6_5.obj"/>
+    <mesh file="link6_6.obj"/>
+    <mesh file="link6_7.obj"/>
+    <mesh file="link6_8.obj"/>
+    <mesh file="link6_9.obj"/>
+    <mesh file="link6_10.obj"/>
+    <mesh file="link6_11.obj"/>
+    <mesh file="link6_12.obj"/>
+    <mesh file="link6_13.obj"/>
+    <mesh file="link6_14.obj"/>
+    <mesh file="link6_15.obj"/>
+    <mesh file="link6_16.obj"/>
+    <mesh file="link7_0.obj"/>
+    <mesh file="link7_1.obj"/>
+    <mesh file="link7_2.obj"/>
+    <mesh file="link7_3.obj"/>
+    <mesh file="link7_4.obj"/>
+    <mesh file="link7_5.obj"/>
+    <mesh file="link7_6.obj"/>
+    <mesh file="link7_7.obj"/>
+    <mesh file="hand_0.obj"/>
+    <mesh file="hand_1.obj"/>
+    <mesh file="hand_2.obj"/>
+    <mesh file="hand_3.obj"/>
+    <mesh file="hand_4.obj"/>
+    <mesh file="finger_0.obj"/>
+    <mesh file="finger_1.obj"/>
+  <mesh file="m3_spacer__length_0_03_meter.stl" />
+    <mesh file="m3_spacer__length_0_02_meter.stl" />
+    <mesh file="18650.stl" />
+    <mesh file="coil.stl" />
+    <mesh file="motorbox_top.stl" />
+    <mesh file="coupler__2.stl" />
+    <mesh file="coupler.stl" />
+    <mesh file="square_thin_nut_grade_b_m3x0_5__1f32078b7141c356c1ef5a853a7893b2.stl" />
+    <mesh file="hex_socket_head_cap_screw_m3x0_50_x_6__acf8a907a0472c0ae6086bf20401fa07.stl" />
+    <mesh file="motorbox_bottom.stl" />
+    <mesh file="wheel2.stl" />
+    <mesh file="frame.stl" />
+    <mesh file="n20.stl" />
+    <mesh file="marker.stl" />
+    <mesh file="blue1_white.stl" />
+    <mesh file="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec.stl" />
+    <mesh file="frame__2.stl" />
+    <mesh file="blue1_blue.stl" />
+    <mesh file="bearing.stl" />
+    <mesh file="pin.stl" />
+    <mesh file="plunger.stl" />
+    <mesh file="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e.stl" />
+    <mesh file="kicker_tip_2.stl" />
+    <mesh file="wheel1.stl" />
+    <mesh file="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785.stl" />
+    <mesh file="oring.stl" />
+    <mesh file="board.stl" />
+    <mesh file="kicker_tip_1.stl" />
+    <mesh file="m3_spacer__length_0_006_meter.stl" />
+    <material name="m3_spacer__length_0_02_meter_material" rgba="0.8 0.8 0.8 1" />
+    <material name="18650_material" rgba="0.647059 0.647059 0.647059 1" />
+    <material name="hex_socket_head_cap_screw_m3x0_50_x_6__acf8a907a0472c0ae6086bf20401fa07_material" rgba="0.603922 0.647059 0.686275 1" />
+    <material name="marker_material" rgba="0.917647 0.72549 0.490196 1" />
+    <material name="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785_material" rgba="0.603922 0.647059 0.686275 1" />
+    <material name="m3_spacer__length_0_03_meter_material" rgba="0.8 0.8 0.8 1" />
+    <material name="frame_material" rgba="0.917647 0.917647 0.917647 1" />
+    <material name="m3_spacer__length_0_006_meter_material" rgba="0.8 0.8 0.8 1" />
+    <material name="blue1_blue_material" rgba="0.231373 0.380392 0.705882 1" />
+    <material name="coupler_material" rgba="0.4 0.4 0.4 1" />
+    <material name="blue1_white_material" rgba="0.980392 0.980392 0.980392 1" />
+    <material name="board_material" rgba="0.301961 0.290196 0.262745 1" />
+    <material name="coil_material" rgba="0.0862745 0.321569 0.580392 1" />
+    <material name="frame__2_material" rgba="0.921569 0.8 0.654902 1" />
+    <material name="n20_material" rgba="0.917647 0.72549 0.490196 1" />
+    <material name="motorbox_top_material" rgba="0.917647 0.917647 0.917647 1" />
+    <material name="motorbox_bottom_material" rgba="0.917647 0.917647 0.917647 1" />
+    <material name="wheel2_material" rgba="0.917647 0.917647 0.917647 1" />
+    <material name="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" rgba="0.603922 0.647059 0.686275 1" />
+    <material name="coupler__2_material" rgba="0.8 0.8 0.8 1" />
+    <material name="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" rgba="0.603922 0.647059 0.686275 1" />
+    <material name="wheel1_material" rgba="0.917647 0.917647 0.917647 1" />
+    <material name="oring_material" rgba="0.301961 0.301961 0.301961 1" />
+    <material name="pin_material" rgba="0.701961 0.682353 0.623529 1" />
+    <material name="bearing_material" rgba="0.647059 0.647059 0.647059 1" />
+    <material name="kicker_tip_2_material" rgba="0.917647 0.917647 0.917647 1" />
+    <material name="kicker_tip_1_material" rgba="0.917647 0.917647 0.917647 1" />
+    <material name="square_thin_nut_grade_b_m3x0_5__1f32078b7141c356c1ef5a853a7893b2_material" rgba="0.603922 0.647059 0.686275 1" />
+    <material name="plunger_material" rgba="0.972549 0.529412 0.00392157 1" />
+  </asset>
+
+  <worldbody>
+    <body name="link0" childclass="panda">
+      <inertial mass="0.629769" pos="-0.041018 -0.00014 0.049974"
+        fullinertia="0.00315 0.00388 0.004285 8.2904e-7 0.00015 8.2299e-6"/>
+      <geom mesh="link0_0" material="off_white" class="visual"/>
+      <geom mesh="link0_1" material="black" class="visual"/>
+      <geom mesh="link0_2" material="off_white" class="visual"/>
+      <geom mesh="link0_3" material="black" class="visual"/>
+      <geom mesh="link0_4" material="off_white" class="visual"/>
+      <geom mesh="link0_5" material="black" class="visual"/>
+      <geom mesh="link0_7" material="white" class="visual"/>
+      <geom mesh="link0_8" material="white" class="visual"/>
+      <geom mesh="link0_9" material="black" class="visual"/>
+      <geom mesh="link0_10" material="off_white" class="visual"/>
+      <geom mesh="link0_11" material="white" class="visual"/>
+      <geom mesh="link0_c" class="collision"/>
+      <body name="link1" pos="0 0 0.333">
+        <inertial mass="4.970684" pos="0.003875 0.002081 -0.04762"
+          fullinertia="0.70337 0.70661 0.0091170 -0.00013900 0.0067720 0.019169"/>
+        <joint name="joint1"/>
+        <geom material="white" mesh="link1" class="visual"/>
+        <geom mesh="link1_c" class="collision"/>
+        <body name="link2" quat="1 -1 0 0">
+          <inertial mass="0.646926" pos="-0.003141 -0.02872 0.003495"
+            fullinertia="0.0079620 2.8110e-2 2.5995e-2 -3.925e-3 1.0254e-2 7.04e-4"/>
+          <joint name="joint2" range="-1.7628 1.7628"/>
+          <geom material="white" mesh="link2" class="visual"/>
+          <geom mesh="link2_c" class="collision"/>
+          <body name="link3" pos="0 -0.316 0" quat="1 1 0 0">
+            <joint name="joint3"/>
+            <inertial mass="3.228604" pos="2.7518e-2 3.9252e-2 -6.6502e-2"
+              fullinertia="3.7242e-2 3.6155e-2 1.083e-2 -4.761e-3 -1.1396e-2 -1.2805e-2"/>
+            <geom mesh="link3_0" material="white" class="visual"/>
+            <geom mesh="link3_1" material="white" class="visual"/>
+            <geom mesh="link3_2" material="white" class="visual"/>
+            <geom mesh="link3_3" material="black" class="visual"/>
+            <geom mesh="link3_c" class="collision"/>
+            <body name="link4" pos="0.0825 0 0" quat="1 1 0 0">
+              <inertial mass="3.587895" pos="-5.317e-2 1.04419e-1 2.7454e-2"
+                fullinertia="2.5853e-2 1.9552e-2 2.8323e-2 7.796e-3 -1.332e-3 8.641e-3"/>
+              <joint name="joint4" range="-3.0718 -0.0698"/>
+              <geom mesh="link4_0" material="white" class="visual"/>
+              <geom mesh="link4_1" material="white" class="visual"/>
+              <geom mesh="link4_2" material="black" class="visual"/>
+              <geom mesh="link4_3" material="white" class="visual"/>
+              <geom mesh="link4_c" class="collision"/>
+              <body name="link5" pos="-0.0825 0.384 0" quat="1 -1 0 0">
+                <inertial mass="1.225946" pos="-1.1953e-2 4.1065e-2 -3.8437e-2"
+                  fullinertia="3.5549e-2 2.9474e-2 8.627e-3 -2.117e-3 -4.037e-3 2.29e-4"/>
+                <joint name="joint5"/>
+                <geom mesh="link5_0" material="black" class="visual"/>
+                <geom mesh="link5_1" material="white" class="visual"/>
+                <geom mesh="link5_2" material="white" class="visual"/>
+                <geom mesh="link5_c0" class="collision"/>
+                <geom mesh="link5_c1" class="collision"/>
+                <geom mesh="link5_c2" class="collision"/>
+                <body name="link6" quat="1 1 0 0">
+                  <inertial mass="1.666555" pos="6.0149e-2 -1.4117e-2 -1.0517e-2"
+                    fullinertia="1.964e-3 4.354e-3 5.433e-3 1.09e-4 -1.158e-3 3.41e-4"/>
+                  <joint name="joint6" range="-0.0175 3.7525"/>
+                  <geom mesh="link6_0" material="off_white" class="visual"/>
+                  <geom mesh="link6_1" material="white" class="visual"/>
+                  <geom mesh="link6_2" material="black" class="visual"/>
+                  <geom mesh="link6_3" material="white" class="visual"/>
+                  <geom mesh="link6_4" material="white" class="visual"/>
+                  <geom mesh="link6_5" material="white" class="visual"/>
+                  <geom mesh="link6_6" material="white" class="visual"/>
+                  <geom mesh="link6_7" material="light_blue" class="visual"/>
+                  <geom mesh="link6_8" material="light_blue" class="visual"/>
+                  <geom mesh="link6_9" material="black" class="visual"/>
+                  <geom mesh="link6_10" material="black" class="visual"/>
+                  <geom mesh="link6_11" material="white" class="visual"/>
+                  <geom mesh="link6_12" material="green" class="visual"/>
+                  <geom mesh="link6_13" material="white" class="visual"/>
+                  <geom mesh="link6_14" material="black" class="visual"/>
+                  <geom mesh="link6_15" material="black" class="visual"/>
+                  <geom mesh="link6_16" material="white" class="visual"/>
+                  <geom mesh="link6_c" class="collision"/>
+                  <body name="link7" pos="0.088 0 0" quat="1 1 0 0">
+                    <inertial mass="7.35522e-01" pos="1.0517e-2 -4.252e-3 6.1597e-2"
+                      fullinertia="1.2516e-2 1.0027e-2 4.815e-3 -4.28e-4 -1.196e-3 -7.41e-4"/>
+                    <joint name="joint7"/>
+                    <geom mesh="link7_0" material="white" class="visual"/>
+                    <geom mesh="link7_1" material="black" class="visual"/>
+                    <geom mesh="link7_2" material="black" class="visual"/>
+                    <geom mesh="link7_3" material="black" class="visual"/>
+                    <geom mesh="link7_4" material="black" class="visual"/>
+                    <geom mesh="link7_5" material="black" class="visual"/>
+                    <geom mesh="link7_6" material="black" class="visual"/>
+                    <geom mesh="link7_7" material="white" class="visual"/>
+                    <geom mesh="link7_c" class="collision"/>
+                    <body name="hand" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
+                      <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017"/>
+                      <geom mesh="hand_0" material="off_white" class="visual"/>
+                      <geom mesh="hand_1" material="black" class="visual"/>
+                      <geom mesh="hand_2" material="black" class="visual"/>
+                      <geom mesh="hand_3" material="white" class="visual"/>
+                      <geom mesh="hand_4" material="off_white" class="visual"/>
+                      <geom mesh="hand_c" class="collision"/>
+                      <site name="tcp" pos="0 0 .103" size=".001" rgba="0 0 0 0"/><body name="left_finger" pos="0 0 0.0584">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+                        <joint name="finger_joint1" class="finger"/>
+                        <geom mesh="finger_0" material="off_white" class="visual"/>
+                        <geom mesh="finger_1" material="black" class="visual"/>
+                        <geom mesh="finger_0" class="collision"/>
+                        <geom class="fingertip_pad_collision_1"/>
+                        <geom class="fingertip_pad_collision_2"/>
+                        <geom class="fingertip_pad_collision_3"/>
+                        <geom class="fingertip_pad_collision_4"/>
+                        <geom class="fingertip_pad_collision_5"/>
+                      </body>
+                      <body name="right_finger" pos="0 0 0.0584" quat="0 0 0 1">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+                        <joint name="finger_joint2" class="finger"/>
+                        <geom mesh="finger_0" material="off_white" class="visual"/>
+                        <geom mesh="finger_1" material="black" class="visual"/>
+                        <geom mesh="finger_0" class="collision"/>
+                        <geom class="fingertip_pad_collision_1"/>
+                        <geom class="fingertip_pad_collision_2"/>
+                        <geom class="fingertip_pad_collision_3"/>
+                        <geom class="fingertip_pad_collision_4"/>
+                        <geom class="fingertip_pad_collision_5"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  <light pos="0 0 1.5" dir="0 0 -1" type="directional"/>
+<geom name="floor" type="plane" size="0 0 .05" material="groundplane_research" contype="0" conaffinity="0"/>
+<body name="part"><freejoint/><geom name="cube" type="box" size=".016 .016 .016" mass=".12" rgba=".98 .32 .036 1" friction="1.2 .005 .0001" solref=".004 1"/></body>
+<body name="tray" pos="0 0 .2616024294875895"><joint type="slide" axis="1 0 0"/><joint type="slide" axis="0 1 0"/>
+<geom name="platform" type="box" size=".10 .10 .008" mass="1000" rgba=".035 .54 .56 1"/>
+<geom type="box" size=".004 .004 .08780121474379475" pos="-0.055 -0.045 -.09580121474379475" contype="0" conaffinity="0" mass="0" rgba=".35 .4 .43 1"/>
+<geom type="box" size=".004 .004 .08780121474379475" pos="-0.055 0.045 -.09580121474379475" contype="0" conaffinity="0" mass="0" rgba=".35 .4 .43 1"/>
+<geom type="box" size=".004 .004 .08780121474379475" pos="0.055 -0.045 -.09580121474379475" contype="0" conaffinity="0" mass="0" rgba=".35 .4 .43 1"/>
+<geom type="box" size=".004 .004 .08780121474379475" pos="0.055 0.045 -.09580121474379475" contype="0" conaffinity="0" mass="0" rgba=".35 .4 .43 1"/>
+<body name="rsk_base" pos="0 0 -.2431024294875895" quat="1 0 0 0">
+      <inertial pos="-0.00175438 -0.00175093 0.0263178" mass="0.374118" fullinertia="0.000556537 0.00052369 0.00084026 1.32858e-05 1.1424e-05 -3.13518e-05" />
+      
+      <geom type="mesh" class="visual" pos="-0.0237904 -0.0249937 0.0335" quat="1 -0 1.11022e-16 -2.22045e-16" mesh="m3_spacer__length_0_02_meter" material="m3_spacer__length_0_02_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0400271 0.0225965 0.0556537" quat="2.50785e-54 0.866025 0.5 -9.35942e-54" mesh="18650" material="18650_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0 -0.062 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_6__acf8a907a0472c0ae6086bf20401fa07" material="hex_socket_head_cap_screw_m3x0_50_x_6__acf8a907a0472c0ae6086bf20401fa07_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="4.33681e-16 1.60982e-15 0.0505" quat="1 -0 0 -1.66533e-16" mesh="marker" material="marker_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0335404 -0.00810625 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785" material="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.00975 0.0331 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785" material="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0237904 -0.0249937 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785" material="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0570303 0.00914608 0.0556537" quat="8.3595e-55 0.866025 0.5 -3.11981e-54" mesh="18650" material="18650_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0332917 0.0723372 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-1.04083e-17 8.32667e-17 0.0305" quat="1 0 3.88578e-16 -2.5093e-16" mesh="frame" material="frame_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0237904 -0.0249937 0.0245" quat="0.965926 0 0 0.258819" mesh="m3_spacer__length_0_006_meter" material="m3_spacer__length_0_006_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.00122945 -0.000286033 0.0505" quat="1 0 2.22045e-16 -2.498e-16" mesh="blue1_blue" material="blue1_blue_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0335404 -0.00810625 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785" material="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0156562 -0.0329573 0.0335" quat="0.866025 -0 2.22045e-16 0.5" mesh="coupler" material="coupler_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0 -0.0475 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_6__acf8a907a0472c0ae6086bf20401fa07" material="hex_socket_head_cap_screw_m3x0_50_x_6__acf8a907a0472c0ae6086bf20401fa07_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="4.19044e-16 -2.22673e-06 0.0653" quat="1.47054e-24 -2.498e-16 -1 1.47054e-24" mesh="blue1_white" material="blue1_white_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0237904 -0.0249937 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785" material="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0 0 0" quat="1 0 0 0" mesh="board" material="board_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.00975 0.0331 -0.0046" quat="0 1 0 0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785" material="hex_socket_head_cap_screw_m3x0_50_x_25_x_18__e477b94a6da3e3efbf1606183756b785_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0066 -0.0695 8.67362e-19" quat="0.5 -0.5 -0.5 -0.5" mesh="coil" material="coil_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0066 -0.0695 0" quat="0.5 -0.5 -0.5 -0.5" mesh="frame__2" material="frame__2_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.006 0.0166 0.012" quat="1 0 0 -8.32667e-17" mesh="n20" material="n20_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.006 0.0166 0.012" quat="1 0 0 -2.63678e-16" mesh="motorbox_top" material="motorbox_top_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.006 0.0166 0.012" quat="1 0 0 -8.89602e-17" mesh="motorbox_bottom" material="motorbox_bottom_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.011376 -0.0134962 0.012" quat="0.5 0 0 0.866025" mesh="n20" material="n20_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.011376 -0.0134962 0.012" quat="0.5 0 0 0.866025" mesh="motorbox_top" material="motorbox_top_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.011376 -0.0134962 0.012" quat="0.5 0 0 0.866025" mesh="motorbox_bottom" material="motorbox_bottom_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0792917 -0.00733717 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0465237 0.0534186 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.046 -0.065 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0695237 0.0135814 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0332917 0.0723372 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0465237 0.0534186 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.046 -0.065 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0792917 -0.00733717 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0695237 0.0135814 0" quat="1 0 0 0" mesh="m3_spacer__length_0_03_meter" material="m3_spacer__length_0_03_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0335404 -0.00810625 0.0335" quat="1 -0 1.11022e-16 -2.22045e-16" mesh="m3_spacer__length_0_02_meter" material="m3_spacer__length_0_02_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.00975 0.0331 0.0335" quat="1 -0 1.11022e-16 -2.22045e-16" mesh="m3_spacer__length_0_02_meter" material="m3_spacer__length_0_02_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0237904 -0.0249937 0.0335" quat="1 -0 1.11022e-16 -2.22045e-16" mesh="m3_spacer__length_0_02_meter" material="m3_spacer__length_0_02_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.00975 0.0331 0.0335" quat="1 -0 1.11022e-16 -2.22045e-16" mesh="m3_spacer__length_0_02_meter" material="m3_spacer__length_0_02_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0335404 -0.00810625 0.0335" quat="1 -0 1.11022e-16 -2.22045e-16" mesh="m3_spacer__length_0_02_meter" material="m3_spacer__length_0_02_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.0335404 -0.00810625 0.0245" quat="0.965926 0 0 0.258819" mesh="m3_spacer__length_0_006_meter" material="m3_spacer__length_0_006_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0237904 -0.0249937 0.0245" quat="0.258819 0 0 0.965926" mesh="m3_spacer__length_0_006_meter" material="m3_spacer__length_0_006_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.00975 0.0331 0.0245" quat="0.707107 0 0 -0.707107" mesh="m3_spacer__length_0_006_meter" material="m3_spacer__length_0_006_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.0335404 -0.00810625 0.0245" quat="0.258819 0 0 0.965926" mesh="m3_spacer__length_0_006_meter" material="m3_spacer__length_0_006_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="-0.00975 0.0331 0.0245" quat="0.707107 0 0 -0.707107" mesh="m3_spacer__length_0_006_meter" material="m3_spacer__length_0_006_meter_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.017376 -0.00310385 0.012" quat="0.5 0 0 -0.866025" mesh="n20" material="n20_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.017376 -0.00310385 0.012" quat="0.5 0 0 -0.866025" mesh="motorbox_top" material="motorbox_top_material" mass="0" />
+      
+      <geom type="mesh" class="visual" pos="0.017376 -0.00310385 0.012" quat="0.5 0 0 -0.866025" mesh="motorbox_bottom" material="motorbox_bottom_material" mass="0" />
+      
+      <body name="wheel_no_passives" pos="0.0408764 -0.0236 0.017" quat="0.456196 0.239784 -0.66521 -0.540264">
+        
+        <joint name="wheel1_speed" type="hinge" armature="0.005" damping="0" frictionloss="0" />
+        <inertial pos="6.58074e-07 -5.13421e-06 -0.00986839" mass="0.0266331" fullinertia="3.77181e-06 3.77247e-06 7.07069e-06 8.61773e-10 -7.42627e-10 -1.53938e-11" />
+        
+        <geom type="mesh" class="visual" pos="8.67362e-18 -1.73472e-17 -0.0075" quat="0 -6.33541e-17 -1 1.11022e-16" mesh="wheel2" material="wheel2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-7.80626e-18 0.008 -0.0132" quat="3.90491e-17 -0.707107 0.707107 -5.55195e-17" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="3.46945e-18 -6.93889e-18 -0.012" quat="1 -0 1.11022e-16 5.55112e-17" mesh="coupler__2" material="coupler__2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="2.86229e-17 0.008 -0.005" quat="0 0 5.55112e-17 -1" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 0.008 -0.005" quat="2.77556e-17 -0 -1.11022e-16 1" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="8.67362e-18 -1.73472e-17 -0.0075" quat="0 -6.33541e-17 -1 1.11022e-16" mesh="wheel1" material="wheel1_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 0.008 -0.0142" quat="0.965926 -2.93983e-17 1.94289e-16 -0.258819" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 -0.008 -0.0142" quat="0.258819 2.32245e-16 -1.11022e-16 0.965926" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="4.33681e-18 -0.016 -0.0142" quat="0.707107 -5.37042e-17 -0 0.707107" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 -0.008 -0.005" quat="1 3.06517e-16 -1.11022e-16 1.66533e-16" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 -0.008 -0.0142" quat="0.965926 4.04424e-17 1.11022e-16 0.258819" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 -0.008 -0.005" quat="0.5 -1.36023e-16 1.11022e-16 -0.866025" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 0.008 -0.005" quat="0.866025 1.21479e-16 2.77556e-16 0.5" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="7.45931e-17 -0.016 -0.005" quat="0.866025 -3.89971e-17 0 -0.5" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 0.008 -0.0142" quat="0.258819 -8.96289e-17 -1.11022e-16 -0.965926" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-5.89806e-17 0.016 -0.0142" quat="0.707107 -2.15243e-18 -7.63278e-17 -0.707107" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-1.99493e-17 0.016 -0.005" quat="0.5 5.34438e-17 0 0.866025" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.008 -3.46945e-17 -0.0132" quat="8.32667e-17 9.71445e-17 1 -5.55112e-17" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-5.89806e-17 -0.008 -0.0132" quat="4.27408e-17 0.707107 0.707107 -1.36284e-16" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.008 -5.89806e-17 -0.005" quat="0.707107 -0 -6.93889e-17 -0.707107" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-5.89806e-17 -0.008 -0.005" quat="1 -1.04587e-16 1.11022e-16 -5.55112e-17" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.008 -2.08167e-17 -0.0132" quat="4.62431e-18 1 -3.35239e-17 6.25697e-17" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.008 -4.85723e-17 -0.005" quat="0.707107 0 0 0.707107" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <body name="pin_bearing_oring" pos="-0.00880698 0.0271051 -0.01" quat="0.698401 0.110616 -0.698401 0.110616">
+          
+          <inertial pos="-3.08019e-17 8.62827e-17 -6.90771e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -3.98211e-24 -4.20772e-24 -7.95607e-24" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-17 9.71445e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-17 9.71445e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_2" pos="-0.0167519 0.023057 -0.01" quat="0.630037 -0.630037 0.32102 -0.32102">
+          
+          <inertial pos="-1.36531e-17 6.0596e-17 -1.2237e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.17392e-24 8.71781e-24 -2.26453e-24" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 6.93889e-17 0.002" quat="9.76427e-18 1 -1.14558e-17 -6.50416e-17" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -6.93889e-18 0.0035" quat="9.76427e-18 1 -1.14558e-17 -6.50416e-17" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 6.93889e-17 0.002" quat="9.76427e-18 1 -1.14558e-17 -6.50416e-17" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_3" pos="-0.023057 0.0167519 -0.01" quat="0.672499 0.672499 -0.218508 -0.218508">
+          
+          <inertial pos="5.54335e-17 6.05915e-17 7.80393e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -2.95675e-24 -1.6448e-23 -9.87739e-24" />
+          
+          <geom type="mesh" class="visual" pos="6.245e-17 6.93889e-17 -0.002" quat="1 -1.09034e-16 3.33067e-16 -1.11022e-16" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 -1.38778e-17 -0.0035" quat="1 -1.09034e-16 3.33067e-16 -1.11022e-16" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.245e-17 6.93889e-17 -0.002" quat="1 -1.09034e-16 3.33067e-16 -1.11022e-16" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_4" pos="-0.0271051 0.00880698 -0.01" quat="0.698401 0.698401 -0.110616 -0.110616">
+          
+          <inertial pos="-2.78967e-17 -1.18947e-17 -1.24731e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.42556e-24 9.89892e-26 8.40134e-26" />
+          
+          <geom type="mesh" class="visual" pos="-3.1225e-17 -1.38778e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-3.1225e-17 -1.38778e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_5" pos="-0.0285 -1.38778e-17 -0.01" quat="0.707107 0.707107 -2.4647e-14 2.44455e-14">
+          
+          <inertial pos="9.23121e-17 1.78564e-16 -6.92215e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.54239e-24 3.79058e-24 -2.2042e-24" />
+          
+          <geom type="mesh" class="visual" pos="1.04083e-16 2.01228e-16 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.04083e-16 2.01228e-16 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_6" pos="-0.0271051 -0.00880698 -0.01" quat="0.698401 0.698401 0.110616 0.110616">
+          
+          <inertial pos="-3.00036e-17 1.34432e-17 6.75831e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.83592e-24 -1.91075e-23 -2.1711e-23" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-17 1.38778e-17 -0.002" quat="1 -1.54714e-16 3.33067e-16 1.11022e-16" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.04083e-17 6.93889e-18 -0.0035" quat="1 -1.54714e-16 3.33067e-16 1.11022e-16" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-17 1.38778e-17 -0.002" quat="1 -1.54714e-16 3.33067e-16 1.11022e-16" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_7" pos="-0.023057 -0.0167519 -0.01" quat="0.672499 0.672499 0.218508 0.218508">
+          
+          <inertial pos="-1.55244e-17 -6.22384e-17 -8.86401e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.84132e-24 -2.09202e-24 6.12257e-24" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-17 -6.93889e-17 0.002" quat="2.9217e-17 1 -1.47594e-17 5.67122e-17" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-18 0 0.0035" quat="2.9217e-17 1 -1.47594e-17 5.67122e-17" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-17 -6.93889e-17 0.002" quat="2.9217e-17 1 -1.47594e-17 5.67122e-17" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_8" pos="-0.0167519 -0.023057 -0.01" quat="0.630037 0.630037 0.32102 0.32102">
+          
+          <inertial pos="3.0563e-18 -6.79783e-17 -8.03042e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.88252e-24 2.81308e-24 -3.81017e-24" />
+          
+          <geom type="mesh" class="visual" pos="3.46945e-18 -7.63278e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.73472e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="3.46945e-18 -7.63278e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_9" pos="-0.00880698 -0.0271051 -0.01" quat="0.698401 -0.110616 -0.698401 -0.110616">
+          
+          <inertial pos="4.92003e-17 -8.22472e-17 -9.13869e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.16882e-25 9.17842e-25 8.74394e-26" />
+          
+          <geom type="mesh" class="visual" pos="5.55112e-17 -9.19403e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 -1.73472e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="5.55112e-17 -9.19403e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_10" pos="1.73472e-18 -0.0285 -0.01" quat="0.5 0.5 0.5 0.5">
+          
+          <inertial pos="1.63277e-17 8.88398e-17 4.32014e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.54556e-23 1.61009e-23 -1.0539e-23" />
+          
+          <geom type="mesh" class="visual" pos="1.9082e-17 9.71445e-17 -0.002" quat="1 -2.68892e-17 1.11022e-16 -3.05311e-16" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-18 2.08167e-17 -0.0035" quat="1 -2.68892e-17 1.11022e-16 -3.05311e-16" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.9082e-17 9.71445e-17 -0.002" quat="1 -2.68892e-17 1.11022e-16 -3.05311e-16" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_11" pos="0.00880698 -0.0271051 -0.01" quat="0.698401 0.110616 -0.698401 0.110616">
+          
+          <inertial pos="2.29469e-17 8.46682e-18 -1.06131e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.01777e-24 2.58048e-25 4.18323e-25" />
+          
+          <geom type="mesh" class="visual" pos="2.77556e-17 1.04083e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 -3.46945e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="2.77556e-17 1.04083e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_12" pos="0.0167519 -0.023057 -0.01" quat="0.672499 0.218508 -0.672499 0.218508">
+          
+          <inertial pos="-8.10478e-17 2.75099e-17 -9.73618e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -6.64522e-25 -1.07957e-24 4.43165e-25" />
+          
+          <geom type="mesh" class="visual" pos="-9.02056e-17 3.1225e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-9.02056e-17 3.1225e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_13" pos="0.023057 -0.0167519 -0.01" quat="0.672499 0.672499 -0.218508 -0.218508">
+          
+          <inertial pos="-2.21909e-17 -4.18331e-18 -8.59899e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 3.28539e-24 3.85277e-24 -7.18558e-25" />
+          
+          <geom type="mesh" class="visual" pos="-2.42861e-17 -6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-18 2.08167e-17 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-2.42861e-17 -6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_14" pos="0.0271051 -0.00880698 -0.01" quat="0.698401 0.698401 -0.110616 -0.110616">
+          
+          <inertial pos="-1.38909e-16 6.21183e-17 -2.89387e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 4.34701e-25 -1.35332e-25 8.59574e-26" />
+          
+          <geom type="mesh" class="visual" pos="-1.56125e-16 6.93889e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.56125e-16 6.93889e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_15" pos="0.0285 -1.73472e-17 -0.01" quat="0.707107 0.707107 -9.32587e-15 9.03125e-15">
+          
+          <inertial pos="2.9993e-17 -7.59573e-17 -7.57749e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 4.41296e-24 -1.17048e-24 1.80306e-24" />
+          
+          <geom type="mesh" class="visual" pos="3.46945e-17 -8.32667e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -1.38778e-17 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="3.46945e-17 -8.32667e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_16" pos="0.0271051 0.00880698 -0.01" quat="0.110616 0.110616 -0.698401 -0.698401">
+          
+          <inertial pos="4.8269e-17 6.47304e-18 1.22611e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 8.53447e-23 1.45931e-22 6.40993e-23" />
+          
+          <geom type="mesh" class="visual" pos="5.55112e-17 6.93889e-18 -0.002" quat="1 4.57999e-16 -1.16573e-15 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 -0.0035" quat="1 4.57999e-16 -1.16573e-15 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="5.55112e-17 6.93889e-18 -0.002" quat="1 4.57999e-16 -1.16573e-15 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_17" pos="0.023057 0.0167519 -0.01" quat="0.218508 0.218508 -0.672499 -0.672499">
+          
+          <inertial pos="2.54107e-17 5.65064e-18 1.1148e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -4.62938e-23 3.94516e-23 2.64823e-23" />
+          
+          <geom type="mesh" class="visual" pos="2.77556e-17 6.93889e-18 -0.002" quat="1 -2.4735e-17 6.93889e-17 2.46331e-16" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 -1.38778e-17 -0.0035" quat="1 -2.4735e-17 6.93889e-17 2.46331e-16" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="2.77556e-17 6.93889e-18 -0.002" quat="1 -2.4735e-17 6.93889e-17 2.46331e-16" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_18" pos="0.0167519 0.023057 -0.01" quat="0.32102 0.32102 -0.630037 -0.630037">
+          
+          <inertial pos="-2.10847e-17 6.71128e-17 4.30906e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.71189e-23 1.38256e-22 1.93128e-23" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 7.63278e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 7.63278e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_19" pos="0.00880698 0.0271051 -0.01" quat="0.698401 -0.110616 -0.698401 -0.110616">
+          
+          <inertial pos="-1.19704e-17 -5.58435e-17 -9.27842e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 5.88429e-26 7.91964e-24 3.3854e-26" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 -6.245e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 -6.245e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_20" pos="2.1684e-17 0.0285 -0.01" quat="0.707107 1.20195e-15 -0.707107 -1.11022e-15">
+          
+          <inertial pos="-9.339e-17 -9.35079e-17 -2.01691e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.541e-24 1.82621e-25 -1.7409e-24" />
+          
+          <geom type="mesh" class="visual" pos="-1.04083e-16 -1.04083e-16 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.04083e-16 -1.04083e-16 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+      </body>
+      
+      <body name="wheel_no_passives_2" pos="-0.0408764 -0.0236 0.017" quat="0.612372 -0.612372 0.353553 -0.353553">
+        
+        <joint name="wheel2_speed" type="hinge" armature="0.005" damping="0" frictionloss="0" />
+        <inertial pos="6.58074e-07 -5.13421e-06 -0.00986839" mass="0.0266331" fullinertia="3.77181e-06 3.77247e-06 7.07069e-06 8.61773e-10 -7.42627e-10 -1.53938e-11" />
+        
+        <geom type="mesh" class="visual" pos="-2.34124e-18 -3.46945e-18 -0.0075" quat="4.09957e-17 -0 1 1.11022e-16" mesh="wheel2" material="wheel2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="6.12304e-18 0.008 -0.0132" quat="1.59652e-17 0.707107 -0.707107 -9.58049e-18" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="2.10948e-18 0 -0.012" quat="1 -0 2.25154e-16 -2.63858e-19" mesh="coupler__2" material="coupler__2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="1.44146e-17 0.008 -0.005" quat="2.01948e-28 -0 -2.22045e-16 1" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 0.008 -0.005" quat="1.38778e-16 0 3.33067e-16 -1" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-2.34124e-18 -3.46945e-18 -0.0075" quat="4.09957e-17 -0 1 1.11022e-16" mesh="wheel1" material="wheel1_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 0.008 -0.0142" quat="0.965926 2.87001e-17 5.55112e-17 -0.258819" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 -0.008 -0.0142" quat="0.258819 6.1354e-17 2.22045e-16 0.965926" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="5.76598e-18 -0.016 -0.0142" quat="0.707107 0 1.11022e-16 0.707107" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 -0.008 -0.005" quat="1 2.34881e-16 -1.11022e-16 2.77556e-16" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 -0.008 -0.0142" quat="0.965926 -5.71839e-17 -1.11022e-16 0.258819" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 -0.008 -0.005" quat="0.5 -7.44987e-18 5.55112e-17 -0.866025" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 0.008 -0.005" quat="0.866025 8.13407e-17 0 0.5" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="5.26839e-17 -0.016 -0.005" quat="0.866025 -0 3.33067e-16 -0.5" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 0.008 -0.0142" quat="0.258819 -6.70254e-17 1.11022e-16 -0.965926" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="7.5039e-19 0.016 -0.0142" quat="0.707107 1.06683e-17 8.32667e-17 -0.707107" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="1.83026e-17 0.016 -0.005" quat="0.5 3.36036e-17 2.22045e-16 0.866025" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.008 0 -0.0132" quat="0 -5.55112e-17 -1 -4.16334e-17" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-1.41363e-17 -0.008 -0.0132" quat="3.49757e-17 -0.707107 -0.707107 1.66293e-16" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.008 3.46945e-18 -0.005" quat="0.707107 -0 8.32667e-17 -0.707107" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-8.38456e-18 -0.008 -0.005" quat="1 -6.40418e-17 2.22045e-16 -2.77556e-17" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.008 -6.93889e-18 -0.0132" quat="0 1 0 0" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.008 -3.46945e-18 -0.005" quat="0.707107 0 -1.11022e-16 0.707107" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <body name="pin_bearing_oring_21" pos="0.0271051 -0.00880698 -0.01" quat="0.698401 -0.698401 0.110616 -0.110616">
+          
+          <inertial pos="1.76593e-17 5.86536e-18 4.40535e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -3.21707e-24 -2.9416e-24 -1.29817e-24" />
+          
+          <geom type="mesh" class="visual" pos="2.08167e-17 6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="2.08167e-17 6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_22" pos="0.023057 -0.0167519 -0.01" quat="0.630037 -0.32102 0.630037 0.32102">
+          
+          <inertial pos="6.01395e-18 -1.22058e-18 7.39292e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -2.48028e-24 3.79462e-25 2.71526e-24" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_23" pos="0.0167519 -0.023057 -0.01" quat="0.32102 -0.32102 -0.630037 0.630037">
+          
+          <inertial pos="8.06299e-17 -1.42782e-17 -1.23189e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.8922e-24 3.99169e-24 2.92601e-24" />
+          
+          <geom type="mesh" class="visual" pos="9.02056e-17 -1.38778e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 -1.38778e-17 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="9.02056e-17 -1.38778e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_24" pos="0.00880698 -0.0271051 -0.01" quat="0.698401 -0.110616 0.698401 0.110616">
+          
+          <inertial pos="5.50809e-18 -4.67836e-19 1.53435e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -5.00296e-25 -5.77895e-24 4.95759e-24" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_25" pos="-5.01677e-18 -0.0285 -0.01" quat="0.707107 -1.0483e-15 -0.707107 2.66454e-15">
+          
+          <inertial pos="-1.38512e-17 1.20058e-17 7.43328e-19" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.58334e-37 -5.09281e-24 1.57689e-36" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 1.38778e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 1.38778e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_26" pos="-0.00880698 -0.0271051 -0.01" quat="0.110616 -0.698401 0.110616 0.698401">
+          
+          <inertial pos="6.79399e-18 6.62236e-18 -2.09403e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -9.20321e-25 -2.62812e-24 -2.88363e-24" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_27" pos="0.0285 -3.46945e-18 -0.01" quat="0.5 -0.5 0.5 0.5">
+          
+          <inertial pos="-1.3248e-17 -4.18469e-18 -1.76236e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 9.77665e-25 1.23065e-37 5.05609e-37" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 -3.46945e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 -3.46945e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_28" pos="0.0271051 0.00880698 -0.01" quat="0.415627 -0.572061 0.415627 0.572061">
+          
+          <inertial pos="-5.45087e-18 1.73948e-17 5.75448e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -6.90982e-24 -1.92192e-24 1.33073e-24" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 2.08167e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 2.08167e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_29" pos="0.023057 0.0167519 -0.01" quat="0.32102 -0.630037 0.32102 0.630037">
+          
+          <inertial pos="-1.56682e-19 9.3801e-18 2.86342e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.14613e-24 -1.94878e-24 1.1868e-24" />
+          
+          <geom type="mesh" class="visual" pos="0 1.04083e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 3.46945e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 1.04083e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_30" pos="0.0167519 0.023057 -0.01" quat="0.218508 -0.672499 0.218508 0.672499">
+          
+          <inertial pos="6.75414e-18 6.1157e-17 -1.00253e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.46922e-24 2.21289e-24 6.53184e-24" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 6.93889e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 6.93889e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_31" pos="0.00880698 0.0271051 -0.01" quat="0.415627 0.415627 -0.572061 -0.572061">
+          
+          <inertial pos="1.69508e-17 5.52675e-17 -1.1148e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.81735e-25 -5.28499e-24 1.88702e-24" />
+          
+          <geom type="mesh" class="visual" pos="1.9082e-17 6.245e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.9082e-17 6.245e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_32" pos="1.8894e-18 0.0285 -0.01" quat="1.02796e-16 0.707107 -1.11022e-16 -0.707107">
+          
+          <inertial pos="-1.10858e-17 -8.80267e-17 -1.10516e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -6.31915e-37 5.79845e-24 -5.45274e-36" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 -9.88792e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.38778e-17 1.73472e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 -9.88792e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_33" pos="-0.00880698 0.0271051 -0.01" quat="0.698401 -0.110616 0.698401 0.110616">
+          
+          <inertial pos="6.90668e-18 -7.152e-17 -1.17407e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -7.52968e-25 -3.55981e-24 2.20484e-24" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 -7.97973e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 -1.73472e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 -7.97973e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_34" pos="-0.0167519 0.023057 -0.01" quat="0.672499 -0.218508 0.672499 0.218508">
+          
+          <inertial pos="1.20145e-18 -5.00587e-17 -9.67834e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -8.65644e-25 6.28454e-24 -3.65209e-24" />
+          
+          <geom type="mesh" class="visual" pos="0 -5.55112e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.38778e-17 -5.20417e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 -5.55112e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_35" pos="-0.023057 0.0167519 -0.01" quat="0.630037 -0.32102 0.630037 0.32102">
+          
+          <inertial pos="1.67069e-17 -2.14799e-17 -1.04107e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 7.32568e-25 4.35373e-24 -2.26996e-24" />
+          
+          <geom type="mesh" class="visual" pos="2.08167e-17 -2.42861e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 3.46945e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="2.08167e-17 -2.42861e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_36" pos="-0.0167519 -0.023057 -0.01" quat="0.218508 -0.672499 0.218508 0.672499">
+          
+          <inertial pos="-1.85879e-17 8.07499e-17 -9.8229e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -7.83967e-25 -1.22563e-24 -3.65149e-24" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 9.02056e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 9.02056e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_37" pos="-0.023057 -0.0167519 -0.01" quat="0.672499 0.672499 0.218508 0.218508">
+          
+          <inertial pos="1.80641e-17 3.19791e-17 -1.16539e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.22944e-23 1.09608e-23 5.80224e-25" />
+          
+          <geom type="mesh" class="visual" pos="2.08167e-17 3.46945e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 1.38778e-17 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="2.08167e-17 3.46945e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_38" pos="-0.0271051 -0.00880698 -0.01" quat="0.415627 -0.572061 0.415627 0.572061">
+          
+          <inertial pos="-3.79361e-17 1.11997e-17 -1.13167e-16" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.35078e-24 2.18988e-26 1.54817e-24" />
+          
+          <geom type="mesh" class="visual" pos="-4.16334e-17 1.38778e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-4.16334e-17 1.38778e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_39" pos="-0.0285 0 -0.01" quat="0.5 -0.5 0.5 0.5">
+          
+          <inertial pos="-1.86445e-17 9.3075e-18 -9.85182e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -2.35417e-25 -3.6206e-37 -9.63832e-37" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 1.04083e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 3.46945e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 1.04083e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_40" pos="-0.0271051 0.00880698 -0.01" quat="0.572061 -0.415627 0.572061 0.415627">
+          
+          <inertial pos="-1.94471e-17 -3.78078e-18 -9.96264e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.21851e-24 7.51259e-25 -2.98129e-24" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 -3.46945e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -3.46945e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 -3.46945e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+      </body>
+      
+      <body name="wheel_no_passives_3" pos="-1.92398e-17 0.0472 0.017" quat="0.707058 0.707058 0.00827251 -0.00827251">
+        
+        <joint name="wheel3_speed" type="hinge" armature="0.005" damping="0" frictionloss="0" />
+        <inertial pos="6.58074e-07 -5.13421e-06 -0.00986839" mass="0.0266331" fullinertia="3.77181e-06 3.77247e-06 7.07069e-06 8.61773e-10 -7.42627e-10 -1.53938e-11" />
+        
+        <geom type="mesh" class="visual" pos="1.14925e-17 3.46945e-18 -0.0075" quat="3.33067e-16 -2.10039e-17 1 -3.36942e-16" mesh="wheel2" material="wheel2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="2.82435e-17 0.008 -0.0132" quat="2.45186e-15 -0.707107 0.707107 -1.03878e-15" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="5.42101e-20 -3.46945e-18 -0.012" quat="1 -0 5.41702e-17 4.10515e-36" mesh="coupler__2" material="coupler__2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="2.41777e-17 0.008 -0.005" quat="1.30189e-18 -4.996e-16 3.33067e-16 1" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 0.008 -0.005" quat="1.11022e-16 3.07137e-16 -0 -1" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="1.14925e-17 3.46945e-18 -0.0075" quat="3.33067e-16 -2.10039e-17 1 -3.36942e-16" mesh="wheel1" material="wheel1_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 0.008 -0.0142" quat="0.965926 -6.22401e-16 7.77156e-16 -0.258819" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 -0.008 -0.0142" quat="0.258819 -5.29975e-16 -3.33067e-16 0.965926" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="2.92735e-17 -0.016 -0.0142" quat="0.707107 -1.38778e-15 -1.22125e-15 0.707107" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 -0.008 -0.005" quat="1 -0 -1.55129e-16 2.22045e-16" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 -0.008 -0.0142" quat="0.965926 -5.68265e-16 -3.33067e-16 0.258819" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.0138564 -0.008 -0.005" quat="0.5 7.86052e-16 -5.55112e-16 -0.866025" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 0.008 -0.005" quat="0.866025 -2.44251e-16 -5.55112e-16 0.5" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="5.24754e-17 -0.016 -0.005" quat="0.866025 -6.10623e-16 6.66134e-16 -0.5" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.0138564 0.008 -0.0142" quat="0.258819 2.64249e-16 -4.44089e-16 -0.965926" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="4.30428e-17 0.016 -0.0142" quat="0.707107 -9.4369e-16 7.77156e-16 -0.707107" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="3.85434e-17 0.016 -0.005" quat="0.5 -8.88178e-16 -2.22045e-16 0.866025" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.008 -1.73472e-17 -0.0132" quat="2.5933e-17 -6.02744e-17 -1 1.05556e-15" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="9.75782e-19 -0.008 -0.0132" quat="2.17991e-15 -0.707107 -0.707107 6.0982e-16" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.008 -2.77556e-17 -0.005" quat="0.707107 -9.4369e-16 2.22045e-16 -0.707107" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-3.1984e-18 -0.008 -0.005" quat="1 -3.33067e-16 -2.22045e-16 1.04967e-16" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.008 -4.16334e-17 -0.0132" quat="7.77156e-16 -1 -2.64499e-17 -3.55227e-16" mesh="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec" material="hex_nut_style_1_grade_a___b_m3x0_5__59e06dee1671df03e56ade283ea1f5ec_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.008 -1.04083e-17 -0.005" quat="0.707107 -9.19403e-16 -1.22125e-15 0.707107" mesh="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e" material="hex_socket_head_cap_screw_m3x0_50_x_8__cca8b3192bff7455e4b9cc3364d29e0e_material" mass="0" />
+        
+        <body name="pin_bearing_oring_41" pos="1.32815e-17 0.0285 -0.01" quat="1.29417e-16 0.707107 0 0.707107">
+          
+          <inertial pos="-7.0803e-18 -3.73449e-17 -7.504e-19" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -4.29409e-39 -2.74829e-40 3.0649e-25" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -4.16334e-17 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -4.16334e-17 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_42" pos="-0.00880698 0.0271051 -0.01" quat="0.572061 0.572061 -0.415627 -0.415627">
+          
+          <inertial pos="1.23228e-17 6.60924e-18 -1.52136e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -2.10558e-39 -4.59674e-24 9.76077e-39" />
+          
+          <geom type="mesh" class="visual" pos="1.38778e-17 6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.38778e-17 6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_43" pos="-0.0167519 0.023057 -0.01" quat="0.630037 0.630037 -0.32102 -0.32102">
+          
+          <inertial pos="-6.22543e-18 6.60924e-18 5.50531e-19" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -6.31076e-39 -3.17033e-24 -4.45051e-39" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_44" pos="-0.023057 0.0167519 -0.01" quat="0.672499 0.672499 -0.218508 -0.218508">
+          
+          <inertial pos="2.54449e-17 -3.29654e-19 1.57772e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -2.91996e-39 -5.01173e-24 3.85858e-39" />
+          
+          <geom type="mesh" class="visual" pos="2.77556e-17 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="2.77556e-17 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_45" pos="-0.0271051 0.00880698 -0.01" quat="0.698401 0.698401 -0.110616 -0.110616">
+          
+          <inertial pos="-1.33712e-19 -3.29654e-19 1.32149e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 6.06483e-39 3.74435e-25 2.80899e-39" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_46" pos="-0.0285 0 -0.01" quat="0.707107 0.707107 -3.33067e-16 2.33872e-16">
+          
+          <inertial pos="-5.22801e-19 -7.26855e-18 -9.03831e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -6.07236e-40 -1.54967e-25 -4.20515e-39" />
+          
+          <geom type="mesh" class="visual" pos="0 -6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-18 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 -6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_47" pos="-0.0271051 -0.00880698 -0.01" quat="0.698401 0.698401 0.110616 0.110616">
+          
+          <inertial pos="-7.01402e-18 -1.10084e-18 -4.65342e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.2852e-39 -1.0082e-24 8.56616e-39" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_48" pos="-0.023057 -0.0167519 -0.01" quat="0.672499 0.672499 0.218508 0.218508">
+          
+          <inertial pos="-2.73979e-18 -3.29654e-19 -1.18397e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -3.27367e-39 -1.89303e-24 -4.7304e-40" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-18 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="3.46945e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-18 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_49" pos="-0.0167519 -0.023057 -0.01" quat="0.630037 0.630037 0.32102 0.32102">
+          
+          <inertial pos="-4.79763e-18 6.60924e-18 -1.76225e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.90221e-39 6.47233e-24 -8.41109e-39" />
+          
+          <geom type="mesh" class="visual" pos="-5.20417e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.73472e-18 6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-5.20417e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_50" pos="-0.00880698 -0.0271051 -0.01" quat="0.572061 0.572061 0.415627 0.415627">
+          
+          <inertial pos="-7.97661e-18 -3.29654e-19 -7.20719e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -4.87122e-40 1.42831e-24 -1.08144e-38" />
+          
+          <geom type="mesh" class="visual" pos="-8.67362e-18 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-8.67362e-18 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_51" pos="1.01915e-17 -0.0285 -0.01" quat="5.6656e-17 -0.707107 0 -0.707107">
+          
+          <inertial pos="-7.0803e-18 2.75271e-18 3.57846e-19" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.9128e-39 -2.91653e-39 1.03042e-25" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 3.46945e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 3.46945e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_52" pos="0.00880698 -0.0271051 -0.01" quat="0.572061 0.572061 -0.415627 -0.415627">
+          
+          <inertial pos="-1.83068e-18 -3.29654e-19 6.14007e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 2.46043e-39 -2.79325e-24 -1.03253e-38" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-18 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-18 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_53" pos="0.0167519 -0.023057 -0.01" quat="0.630037 0.630037 -0.32102 -0.32102">
+          
+          <inertial pos="-4.59262e-18 -3.29654e-19 -8.02635e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -5.56726e-39 -7.71455e-24 -7.68593e-40" />
+          
+          <geom type="mesh" class="visual" pos="-5.20417e-18 0 0.002" quat="5.22962e-32 -1 -8.62817e-32 -6.03229e-17" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.73472e-18 0 0.0035" quat="5.22962e-32 -1 -8.62817e-32 -6.03229e-17" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-5.20417e-18 0 0.002" quat="5.22962e-32 -1 -8.62817e-32 -6.03229e-17" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_54" pos="0.023057 -0.0167519 -0.01" quat="0.672499 0.672499 -0.218508 -0.218508">
+          
+          <inertial pos="5.39261e-18 -3.29654e-19 -7.73727e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 9.86652e-39 6.79595e-24 -2.84755e-39" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-3.46945e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="6.93889e-18 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_55" pos="0.0271051 -0.00880698 -0.01" quat="0.698401 0.698401 -0.110616 -0.110616">
+          
+          <inertial pos="1.25075e-17 -3.29654e-19 -9.47199e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -2.80457e-39 2.93478e-24 1.95967e-39" />
+          
+          <geom type="mesh" class="visual" pos="1.38778e-17 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="3.46945e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="1.38778e-17 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_56" pos="0.00880698 0.0271051 -0.01" quat="0.572061 0.572061 0.415627 0.415627">
+          
+          <inertial pos="-2.56834e-17 5.83805e-18 3.57846e-19" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 5.09588e-38 9.10292e-25 -9.88528e-39" />
+          
+          <geom type="mesh" class="visual" pos="-2.77556e-17 6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-2.77556e-17 6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_57" pos="0.0167519 0.023057 -0.01" quat="0.630037 0.630037 0.32102 0.32102">
+          
+          <inertial pos="-3.81421e-17 -1.10084e-18 1.16331e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 8.0617e-38 6.47233e-24 -4.47785e-38" />
+          
+          <geom type="mesh" class="visual" pos="-4.16334e-17 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-4.16334e-17 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_58" pos="0.023057 0.0167519 -0.01" quat="0.672499 0.672499 0.218508 0.218508">
+          
+          <inertial pos="-1.25601e-17 -3.29654e-19 1.44281e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 -1.03739e-38 1.82506e-24 -3.05249e-39" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 0 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 0 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-1.38778e-17 0 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_59" pos="0.0271051 0.00880698 -0.01" quat="0.698401 0.698401 0.110616 0.110616">
+          
+          <inertial pos="-6.22014e-18 5.06687e-18 -2.50841e-17" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 3.10149e-38 -3.8387e-24 1.11107e-37" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="0 -6.93889e-18 0.0035" quat="0 1 0 0" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-6.93889e-18 6.93889e-18 0.002" quat="0 1 0 0" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+        
+        <body name="pin_bearing_oring_60" pos="0.0285 0 -0.01" quat="3.52895e-16 -1.38778e-16 0.707107 0.707107">
+          
+          <inertial pos="-1.82485e-17 6.49736e-18 8.36386e-18" mass="0.00337198" fullinertia="3.55777e-08 3.55777e-08 6.05554e-08 1.89865e-23 -3.68937e-23 1.5503e-22" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 6.93889e-18 -0.002" quat="1 1.08938e-15 0 2.77556e-17" mesh="oring" material="oring_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="3.46945e-18 0 -0.0035" quat="1 1.08938e-15 0 2.77556e-17" mesh="pin" material="pin_material" mass="0" />
+          
+          <geom type="mesh" class="visual" pos="-2.08167e-17 6.93889e-18 -0.002" quat="1 1.08938e-15 0 2.77556e-17" mesh="bearing" material="bearing_material" mass="0" />
+        </body>
+      </body>
+      
+      <body name="kicker_front" pos="-1.73472e-18 -0.0405 0.00775" quat="0.5 -0.5 -0.5 -0.5">
+        
+        <inertial pos="-0.00426625 1.45534e-17 -0.0318837" mass="0.00935331" fullinertia="4.03198e-06 7.89604e-07 4.26246e-06 -3.04903e-22 1.59427e-07 3.01764e-22" />
+        
+        <geom type="mesh" class="visual" pos="-0.035 0.025 -0.0326" quat="0 -0.707107 0.707107 0" mesh="kicker_tip_2" material="kicker_tip_2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0.01 -0.025 -0.0326" quat="0 0.707107 0.707107 0" mesh="kicker_tip_1" material="kicker_tip_1_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-1.73472e-18 3.54473e-18 -0.0347" quat="0 0 0 1" mesh="square_thin_nut_grade_b_m3x0_5__1f32078b7141c356c1ef5a853a7893b2" material="square_thin_nut_grade_b_m3x0_5__1f32078b7141c356c1ef5a853a7893b2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="0 -7.52852e-20 -0.0315" quat="1 0 0 0" mesh="square_thin_nut_grade_b_m3x0_5__1f32078b7141c356c1ef5a853a7893b2" material="square_thin_nut_grade_b_m3x0_5__1f32078b7141c356c1ef5a853a7893b2_material" mass="0" />
+        
+        <geom type="mesh" class="visual" pos="-0.00775 -0.0066 -0.029" quat="1 0 0 0" mesh="plunger" material="plunger_material" mass="0" />
+      </body>
+    </body>
+  </body>
+</worldbody><contact><pair geom1="platform" geom2="cube" solref=".005 1" friction=".55 .55 .005 .0001 .0001"/></contact>
+
+  <tendon>
+    <fixed name="split">
+      <joint joint="finger_joint1" coef="0.5"/>
+      <joint joint="finger_joint2" coef="0.5"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <joint joint1="finger_joint1" joint2="finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1"/>
+  </equality>
+
+  <actuator>
+<motor joint="joint1"/>
+<motor joint="joint2"/>
+<motor joint="joint3"/>
+<motor joint="joint4"/>
+<motor joint="joint5"/>
+<motor joint="joint6"/>
+<motor joint="joint7"/>
+<general class="panda" name="actuator8" tendon="split" forcerange="-100 100" ctrlrange="0 255"
+      gainprm="0.01568627451 0 0" biasprm="0 -100 -10"/>
+  </actuator>
+
+  <contact>
+    <exclude body1="link0" body2="link1"/>
+  </contact>
+</mujoco>

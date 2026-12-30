@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEMRG · 实验图表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#172e40;font:15px/1.55 system-ui,sans-serif}header,main,nav{padding:18px 4vw}h1{font-size:26px;margin:8px 0}nav{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;background:#fff;flex-wrap:wrap;border-block:1px solid #dae1e5}
+select,button{font:inherit;background:white;color:inherit;border:1px solid #acbdc8;padding:6px 12px;border-radius:6px;cursor:pointer}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:18px}article{background:white;padding:16px;border-radius:9px;min-width:0}img{width:100%;height:300px;object-fit:contain}h2{font-size:17px;margin:4px 0}p{font-size:13px;color:#536a7b;margin:4px 0 12px}a{color:#006861;margin-right:15px}label{cursor:pointer}article:has(input:checked){outline:2px solid #008478}section{display:flex;justify-content:space-between}small{color:#506b80}input{accent-color:#00776d}
+</style>
+<header><h1>PEMRG · 实验图表</h1>点击缩略图打开原图。勾选后可仅看已选图表，或保存文件清单。</header>
+<nav><select id="condition" aria-label="工况"></select><select id="group" aria-label="类别"></select>
+<label><input type="checkbox" id="only">仅看已选</label><button id="download">保存清单</button><span id="count"></span></nav>
+<main></main>
+<script>
+const items=__DATA__;
+const main=document.querySelector("main");
+const condition=document.querySelector("#condition"), group=document.querySelector("#group"), only=document.querySelector("#only");
+function options(menu,field,title){
+ menu.add(new Option(title,""));
+ for(const v of new Set(items.map(row=>row[field]))) menu.add(new Option(v,v));
+}
+options(condition,0,"全部工况");options(group,2,"全部类别");
+const cards=items.map(([tag,path,group,title,note])=>{
+ const card=document.createElement("article");
+ card.innerHTML='<section><small>'+tag+' · '+group+'</small><label><input type="checkbox"> 选用</label></section><a target="_blank" href="'+path+'.png"><img loading="lazy" alt="'+title+'" src="'+path+'.png"></a><h2>'+title+'</h2><p>'+note+'</p><a href="'+path+'.pdf" target="_blank">矢量 PDF</a><a download href="'+path+'.png">下载 PNG</a>';
+ main.append(card);
+ return card;
+});
+function selected(i){return cards[i].querySelector("input").checked}
+function update(){
+ let visible=0,picked=0;
+ items.forEach(([tag,path,category],i)=>{
+  if(selected(i)) picked++;
+  cards[i].hidden=!!((condition.value&&condition.value!==tag)||(group.value&&group.value!==category)||(only.checked&&!selected(i)));
+  if(!cards[i].hidden) visible++;
+ });
+ document.querySelector("#count").textContent="显示 "+visible+" / "+items.length+"　已选 "+picked;
+ document.querySelector("#download").disabled=!picked;
+}
+document.addEventListener("change",update);
+document.querySelector("#download").onclick=()=>{
+ const rows=items.filter((row,i)=>selected(i)).map(([tag,path,group,title])=>[tag,group,title,path+".pdf",path+".png"].join("\t"));
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob(["\ufeff工况\t类别\t名称\tPDF\tPNG\n"+rows.join("\n")],{type:"text/tab-separated-values;charset=utf-8"}));
+ link.download="PEMRG-选图清单.tsv";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+update();
+</script></html>

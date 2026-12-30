@@ -1,0 +1,6 @@
+numpy==2.5.4
+mujoco==3.16.0
+matplotlib==3.11.2
+pillow==13.0.0
+glfw==2.11.1
+imageio-ffmpeg==0.6.0

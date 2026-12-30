@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+/MuJoCo_[0-9]*/
+audit_backup_*/
+audit_full_*/
+*.pyc
