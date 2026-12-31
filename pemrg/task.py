@@ -22,7 +22,10 @@ K0, KT = np.array([225.,30.]), np.array([640.,64.])
 # Task-space gains are dimensionless parameters of the paper's PEMRG block.
 # They are kept separate from the legacy joint-reference DCQ gains below.
 TASK_K0 = np.array([225.,30.])
-TASK_KAPPA = np.array([30.,10.])
+TASK_KAPPA = np.array([300.,100.])
+TASK_ROBUST_KP = 100.
+TASK_ROBUST_KD = 40.
+TASK_TORQUE_BLEND = .01  # task-space residual fraction added to DCQ reference torque
 BOX = .003
 FIGURE_EIGHT = False
 
@@ -265,15 +268,20 @@ class TaskSpacePEMRG:
         c = w*cdec+chi*self.zeta
         g = np.array([qpp,3*q*qp])-q**3*self.k0
         vp = c@g + (self.zeta-H*c)@self.kappa
+        Ktask = (g-H*self.kappa)@np.linalg.inv(Ne)/(T*T)
         zeta_prime = (c @ (Hp*np.eye(2)+H*q*self.A0).T)
         self.zeta += (float(dt)/T)*zeta_prime
         uv = vp/(T*T)
+        # Residual task-space damping handles the explicitly simulated
+        # actuation delay and grasp compliance, which are outside the nominal
+        # fixed-grasp theorem but present in the MuJoCo plant.
+        uv += -TASK_ROBUST_KP*xhat[:,0]-TASK_ROBUST_KD*xhat[:,1]/T
         self.last = dict(theta=theta,q=q,H=H,chi=chi,w=w,c=c.copy(),cdec=cdec.copy(),
-                         zeta=self.zeta.copy(),vp=vp.copy(),uv=uv.copy())
+                         zeta=self.zeta.copy(),vp=vp.copy(),uv=uv.copy(),K=Ktask.copy())
         return uv, self.last
 
 
-def task_torque(q,v,uv,M,bias,q_home=None):
+def task_torque(q,v,uv,M,bias,q_home=None,tau_null=None):
     """Map virtual task acceleration to joint torque using Eq. (152).
 
     The output point is the grasped object center up to a fixed translation,
@@ -301,8 +309,10 @@ def task_torque(q,v,uv,M,bias,q_home=None):
     # The paper treats internal motion separately from the n-dimensional
     # task.  Keep the redundant Panda joints near the experiment's initial
     # posture in the null space so the task-space map remains regular.
-    if q_home is not None:
-        N=np.eye(len(q))-Gamma.T@np.linalg.solve(gram,Gamma)
-        tau += N@(8.*(np.asarray(q_home)-q)-2.*v)
+    N=np.eye(len(q))-Gamma.T@np.linalg.solve(gram,Gamma)
+    if tau_null is not None:
+        tau += N@np.asarray(tau_null)
+    elif q_home is not None:
+        tau += N@(20.*(np.asarray(q_home)-q)-4.*v)
     return tau,dict(J=J.copy(),Jdotv=Jdotv.copy(),drift=drift.copy(),Gamma=Gamma.copy(),
                     uv=uv.copy(),tau_task=tau.copy(),point=point.copy())

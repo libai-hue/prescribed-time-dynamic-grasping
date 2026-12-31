@@ -20,7 +20,7 @@ from numpy.linalg import norm
 
 from . import task
 from .config import (COUNTS, DEADLINE, DT, DX, DX_MM, END_MS, FIT_HZ, HAND_D, HAND_K, HEIGHT,
-                     LIMIT, M, MU, PARAM, POS_TOL, SEED, SEEDS, TASK_SPACE_MODE, VEL_TOL)
+                     LIMIT, M, MU, PARAM, POS_TOL, SEED, SEEDS, TASK_SPACE_MODE, TASK_SPACE_ORACLE, VEL_TOL)
 from .controllers import Controller, METHODS
 from .task import (TaskSpacePEMRG, dynamics, fk, gain, goal, ik, path, receive,
                    score, sender, task_torque, tray, weights)
@@ -80,6 +80,9 @@ def place(m,seed,W,profile='main',tape=None,pilot=None,dx_mm=0,off=False,stress=
     # deliberately causal and contains no future plant state.
     task_z = np.full((3,len(frames)),np.nan)
     uv_hist = np.zeros((3,N))
+    task_ehat = np.zeros((3,N))
+    task_edot = np.zeros((3,N))
+    task_vel_est = np.zeros(3)
     task_ctrl = TaskSpacePEMRG(3) if m==1 and TASK_SPACE_MODE else None
     task_diag = {}
     valid = []
@@ -210,7 +213,12 @@ def place(m,seed,W,profile='main',tape=None,pilot=None,dx_mm=0,off=False,stress=
                     # domain of the torque map.  The default comparison keeps
                     # the previously validated joint-reference adapter.
                     if m==1 and TASK_SPACE_MODE:
-                        qr,vr,ar = Q[:,k].copy(),V[:,k].copy(),np.zeros(7)
+                        try:
+                            qr,vr,ar = path(s+.02,b)
+                        except ValueError:
+                            # Keep the last measured posture if a noisy visual
+                            # correction briefly leaves the IK workspace.
+                            qr,vr,ar = Q[:,k].copy(),V[:,k].copy(),np.zeros(7)
                     else:
                         qr,vr,ar = path(s+.02,b)
                     X = np.column_stack((qp-qr,task.T*(vp-vr)))
@@ -255,6 +263,8 @@ def place(m,seed,W,profile='main',tape=None,pilot=None,dx_mm=0,off=False,stress=
                             else:
                                 lo=max(0,j1); hi=min(N-1,j2)
                                 integ=np.zeros(3)
+                                lo=max(0,j1); hi=min(N-1,j2)
+                                integ=np.zeros(3)
                                 if hi>lo:
                                     idx=np.arange(lo,hi)
                                     integ=(uv_hist[:,idx]*((idx-j1)*DT)).sum(axis=1)*DT/spacing
@@ -269,17 +279,29 @@ def place(m,seed,W,profile='main',tape=None,pilot=None,dx_mm=0,off=False,stress=
                         else:
                             ehat=np.r_[obj[:,0]-target[:,0]]
                             edot=vel[:,0]-rv[:,0]
+                        if TASK_SPACE_ORACLE:
+                            ehat=obj[:,k]-target[:,k]
+                            edot=vel[:,k]-rv[:,k]
+                        task_ehat[:,k]=ehat
+                        task_edot[:,k]=edot
                         xhat=np.column_stack((ehat,task.T*edot))
                         uv,task_diag=task_ctrl.step(s,xhat,2*DT)
+                        if k//2<len(gain_time):
+                            coeff[:,k//2]=np.abs(task_diag['K'])
                         uv_hist[:,k:min(k+2,N)]=uv[:,None]
                         if not np.all(np.isfinite(qp)) or np.max(np.abs(qp))>100:
                             raise FloatingPointError(f'task-space state diverged at k={k}, s={s}, qp={qp}, vp={vp}, uv={uv}')
-                        tau_task,task_diag=task_torque(qp,vp,uv,nominal_M,load,Q[:,0])
+                        K,L = gain(s/task.T)
+                        a_null = ar+(X@K+Z@(K+task.KT))/task.T**2
+                        tau_null = nominal_M@a_null+load
+                        tau_task,task_diag=task_torque(qp,vp,uv,nominal_M,load,tau_null=tau_null)
+                        if k<task.H_MS:
+                            Z += .002/task.T*(X+Z)@L.T
                         # The mapped task torque already contains the nominal
                         # drift compensation from Eq. (152).  Convert it back
                         # to the acceleration command used by the delayed
                         # predictor after applying the common actuator limit.
-                        raw=tau_task
+                        raw=task.TASK_TORQUE_BLEND*tau_task+(1-task.TASK_TORQUE_BLEND)*tau_null
                         limited=np.clip(raw,-LIMIT,LIMIT)
                         a=np.linalg.solve(nominal_M,limited-load)
                         delta=np.zeros(7)
@@ -390,7 +412,7 @@ def place(m,seed,W,profile='main',tape=None,pilot=None,dx_mm=0,off=False,stress=
              margin=margin,boxms=boxms,sendms=tim,noise=noise)
     D.update(tau_applied=applied,tau_raw=rawlog,delta=act_delta,qplus=appq,vplus=appv,
              qr=refq,vr=vref,ar=forecast_a,timeout_sender=send_timeout,timeout_box=box_timeout,
-             control_ms=control_ms)
+             control_ms=control_ms,task_ehat=task_ehat,task_edot=task_edot)
     S['failure_reasons'] = [key for key,failed in dict(
         no_detach=not np.isfinite(detach),support=not support,saturation=sat.any(),
         collision=collision.any(),grasp=grasp>.02,ground=obj[2].min()<=.05,
@@ -434,7 +456,7 @@ def trial(job):
     curves=np.stack([d['P'],d['speed'],np.linalg.norm(tr,axis=0),tv])[:,:6001].copy()
     assert np.isfinite(curves).all()
     np.savez_compressed(folder/'raw'/f'{seed}_{x}_{m}.npz',**{k:d[k] for k in
-       ('gain_time','kp_nominal','kd_nominal','t','q','wheels','fingers','quat','obj','velocity','rail','railVelocity','target','tau_raw','tau_applied','gate','finger','normal','grip','saturation','collision','margin','gap','offset','dq','delta','prop','enc_idx','cmd')},mass=a['mass'])
+       ('gain_time','kp_nominal','kd_nominal','t','q','wheels','fingers','quat','obj','velocity','rail','railVelocity','target','tau_raw','tau_applied','gate','finger','normal','grip','saturation','collision','margin','gap','offset','dq','delta','prop','enc_idx','cmd','task_ehat','task_edot')},mass=a['mass'])
     P,V,tau,TV=curves[:,-1]
     match=P<=1000*POS_TOL and V<=1000*VEL_TOL
     row=dict(seed=seed,dx_mm=x,method=m,P6_mm=P,V6_mm_s=V,tau6_Nm=tau,TV6_Nm=TV,

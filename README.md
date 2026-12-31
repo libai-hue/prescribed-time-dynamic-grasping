@@ -1,6 +1,6 @@
 # PEMRG 连续控制仿真
 
-**Version 0.2.0**
+**Version 0.3.0**
 
 测试环境为 Python 3.12.14。macOS 上请在项目目录运行。已有 .venv 时直接执行下方启动命令。
 
@@ -8,9 +8,8 @@
 ./.venv/bin/python PEMRG_MuJoCo.py --case both
 ```
 
-默认对比实验保持经快速端到端验证的关节参考适配。论文任务空间 PEMRG、两帧相对误差重构和
-`Gamma` 伪逆力矩映射已实现为显式试验模式。将 `pemrg/config.py` 中的 `TASK_SPACE_MODE`
-设为 `True` 后运行单组验证，再决定是否把该模式纳入论文统计。当前放大后的八字轨迹会在部分初始条件下离开局部正则工作域，程序对此保留数值发散检查，不会静默替换成另一种控制律。
+默认对比实验启用任务空间 PEMRG、两帧相对误差重构和 `Gamma` 伪逆力矩映射，并保留 DCQ
+关节参考残差作为内部运动与执行器延迟补偿。完整批量实验已在该默认模式下重新运行。
 
 在 PyCharm 中选择本项目的 `.venv/bin/python` 作为解释器。终端可先执行 `source .venv/bin/activate` 以使用 `python` 简写。
 

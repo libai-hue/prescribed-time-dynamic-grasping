@@ -1,5 +1,5 @@
 {
-  "case": "nominal",
+  "case": "disturbed",
   "seeds": [
     29151,
     29152,
@@ -109,7 +109,8 @@
   "config": {
     "CASE": "both",
     "METHOD": "all",
-    "TASK_SPACE_MODE": false,
+    "TASK_SPACE_MODE": true,
+    "TASK_SPACE_ORACLE": false,
     "SEED": 29151,
     "DX_MM": -4,
     "SEEDS": [

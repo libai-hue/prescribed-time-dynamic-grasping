@@ -10,7 +10,8 @@ import numpy as np
 # ── 1. 建议只改本区，每次只改变一个量，并让四种方法共用同一组输入 ──
 CASE = 'both'           # 改成 'disturbed' 只加扰动，'nominal' 只跑基准组；两组均保留通信延迟
 METHOD = 'all'          # 视频可选 all / DCQ / EP22 / Z25 / Y22，图表始终比较全部方法
-TASK_SPACE_MODE = False # True 启用论文任务空间 PEMRG 力矩映射；默认对比保持已验证适配
+TASK_SPACE_MODE = True  # 启用论文任务空间 PEMRG 力矩映射
+TASK_SPACE_ORACLE = False  # 使用两帧视觉相对误差重构
 SEED = 29151            # 随机种子改变相位、噪声、丢帧和负载；固定种子才能逐条配对
 DX_MM = -4              # 初始物体沿世界 X 轴额外偏移，单位 mm；绝对初始误差为 DX_MM-20
 SEEDS = range(29151,29156)  # 增加独立种子会提高统计分辨率，运行时间近似线性增加

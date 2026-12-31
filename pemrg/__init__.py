@@ -13,4 +13,4 @@ disturbances.py（随机输入、振动、外力矩、传感器噪声）、panda
 """
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-__version__ = "0.2.0"
+__version__ = "0.3.0"
